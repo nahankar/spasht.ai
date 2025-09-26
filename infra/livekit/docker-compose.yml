@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: livekit
+    restart: unless-stopped
+    network_mode: host
+    command: ["--config", "/etc/livekit/config.yaml"]
+    volumes:
+      - ./livekit.yaml:/etc/livekit/config.yaml:ro
+      - ./certs:/etc/livekit/certs:ro
+    environment:
+      - LIVEKIT_KEYS__${LIVEKIT_API_KEY}=${LIVEKIT_API_SECRET}
+    # host networking simplifies UDP and TLS handling
+
+

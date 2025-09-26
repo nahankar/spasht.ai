@@ -1,0 +1,25 @@
+port: ${HTTP_PORT:7880}
+rtc:
+  tcp_port: ${TCP_PORT:7882}
+  udp_port: ${UDP_PORT:7882}
+  use_external_ip: true
+  # If behind NAT/Cloud, ensure proper public IP or DNS
+  # node_ip: 203.0.113.10
+keys:
+  ${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}
+turn:
+  enabled: ${TURN_ENABLED:true}
+  domain: ${TURN_DOMAIN:}
+  tls_port: ${TURN_TLS_PORT:5349}
+  udp_port: ${TURN_PORT:3478}
+  auth:
+    static:
+      users:
+        - username: ${TURN_USERNAME:turnuser}
+          password: ${TURN_PASSWORD:turnpass}
+ws_tls:
+  cert_file: /etc/livekit/certs/fullchain.pem
+  key_file: /etc/livekit/certs/privkey.pem
+  enabled: true
+log_level: info
+

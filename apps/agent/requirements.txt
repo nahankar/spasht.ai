@@ -1,0 +1,7 @@
+pip>=25.0
+livekit-agents>=1.2.11
+livekit-plugins-aws[realtime]>=1.2.0
+livekit-plugins-openai>=0.8.0
+livekit-plugins-silero>=0.6.0
+python-dotenv>=1.0.1
+httpx>=0.27.2
